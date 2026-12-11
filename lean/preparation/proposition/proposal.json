@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, determine exactly which positive real exponents $p$ satisfy\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p$$\nfor **every** infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$.",
+      "id": "positive-dimensions-and-exponents",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let Coordinate := Fin d × Fin d\n    let LocalMatrix := Matrix (Fin d) (Fin d) ℂ\n    let MapMatrix := Matrix Coordinate Coordinate ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal G_d$ consist of all generators of the form\n$$\\mathcal L(X)=\\mathrm i(XH-HX)+\\sum_{j=1}^n\\left(V_jXV_j^\\dagger-\\tfrac12(V_j^\\dagger V_j X+X V_j^\\dagger V_j)\\right),$$\nwhere $H=H^\\dagger\\in M_d(\\mathbb C)$, $n$ is a nonnegative integer and $V_j\\in M_d(\\mathbb C)$.",
+      "id": "lindblad-generator",
+      "lean_fragment": "    let adjoint (A : LocalMatrix) : LocalMatrix := fun i j => star (A j i)\n    let matrixUnit (a : Coordinate) : LocalMatrix :=\n      fun i j => if (i, j) = a then 1 else 0\n    let isGenerator (G : MapMatrix) : Prop :=\n      ∃ (H : LocalMatrix) (n : ℕ) (V : Fin n → LocalMatrix),\n        adjoint H = H ∧\n          ∀ a b : Coordinate,\n            let X := matrixUnit b\n            let dissipator : LocalMatrix :=\n              Finset.univ.sum (fun j : Fin n =>\n                let W := V j\n                let A := adjoint W * W\n                W * X * adjoint W - (1 / 2 : ℂ) • (A * X + X * A))\n            G a b = ((Complex.I • (X * H - H * X) + dissipator) : LocalMatrix) a.1 a.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Infinitesimal Markovian divisibility means membership in the closure of the products of $\\exp(\\mathcal L)$ with $\\mathcal L\\in\\mathcal G_d$. This is the equivalent formulation from the scaling argument in Remarks Three dot Three and Three dot Four. Equivalently one first takes the maps which, for every positive tolerance, factor exactly into such exponentials with all factors within that tolerance of the identity, and then takes the closure. Finite-dimensional closure can be taken entrywise in the matrix-unit basis, and includes singular channels. A zero smallest singular value has zero positive real power.",
+      "id": "exponential-and-divisibility-closure",
+      "lean_fragment": "    let exponential (G : MapMatrix) : MapMatrix :=\n      fun a b => tsum (fun k : ℕ => (G ^ k) a b / (Nat.factorial k : ℂ))\n    let divisible (T : MapMatrix) : Prop :=\n      ∀ ε : ℝ, 0 < ε →\n        ∃ generators : List MapMatrix,\n          let product : MapMatrix := (generators.map exponential).prod\n          (∀ G ∈ generators, isGenerator G) ∧\n            ∀ a b : Coordinate, ‖T a b - product a b‖ < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is a complex-linear, completely positive, trace-preserving map. Use the Hilbert–Schmidt inner product $\\langle X,Y\\rangle=\\operatorname{tr}(X^\\dagger Y)$ on $M_d(\\mathbb C)$, so $s_{\\min}(T)=\\min_{\\|X\\|_F=1}\\|T(X)\\|_F$ is the smallest singular value of the entire channel as a linear map.",
+      "id": "full-superoperator-smallest-singular-value",
+      "lean_fragment": "    let squaredNorm (x : Coordinate → ℂ) : ℝ :=\n      Finset.univ.sum (fun a => Complex.normSq (x a))\n    let smallestSingularValue (T : MapMatrix) : ℝ :=\n      Real.sqrt (sInf {q : ℝ | ∃ x : Coordinate → ℂ, squaredNorm x = 1 ∧\n        q = squaredNorm (fun a => Finset.univ.sum (fun b => T a b * x b))})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, determine exactly which positive real exponents $p$ satisfy\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p$$\nfor **every** infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$.",
+      "id": "signed-determinant-bound",
+      "lean_fragment": "    ∀ p : ℝ, 0 < p →\n      ((∀ T : MapMatrix, divisible T →\n          0 ≤ (Matrix.det T).re ∧\n            (Matrix.det T).re ≤ Real.rpow (smallestSingularValue T) p) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact-answer assertion in the Lean target is that every positive exponent works in dimension one.",
+      "id": "dimension-one",
+      "lean_fragment": "    ∀ p : ℝ, 0 < p →\n      ((∀ T : MapMatrix, divisible T →\n          0 ≤ (Matrix.det T).re ∧\n            (Matrix.det T).re ≤ Real.rpow (smallestSingularValue T) p) ↔\n        (d = 1 ∨ p ≤ 2 * (d : ℝ) / (1 + Real.sqrt 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact-answer assertion in the Lean target is that every positive exponent works in dimension one. For $d\\geq2$, the admissible exponents are exactly\n$$0<p\\leq \\frac{2d}{1+\\sqrt{2}}.$$\nThus the endpoint must work for every such channel, and for each larger exponent there must be a channel of that dimension that violates the bound. The endpoint is the value to establish in the formalization. The source supplies a bound on each side of the optimization.",
+      "id": "sharp-endpoint-and-larger-exponents",
+      "lean_fragment": "    ∀ p : ℝ, 0 < p →\n      ((∀ T : MapMatrix, divisible T →\n          0 ≤ (Matrix.det T).re ∧\n            (Matrix.det T).re ≤ Real.rpow (smallestSingularValue T) p) ↔\n        (d = 1 ∨ p ≤ 2 * (d : ℝ) / (1 + Real.sqrt 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the exact positive exponents in every positive dimension. In dimension one every positive exponent is admissible. In larger dimensions the endpoint is twice the dimension divided by the sum of one and the square root of two. The assertion requires a universal bound at the endpoint and a same-dimension counterexample for every larger exponent.",
+      "credit": "Matthias C. Caro and Benedikt R. Graswald posed the optimization question, supplied sufficient exponents for the full channel class and gave the rank-one obstruction. The notion of infinitesimal divisibility of quantum channels is credited to Wolf and Cirac. The exact endpoint for the full class is the assertion of this target.",
+      "motivation": "Caro and Graswald asked how far their necessary determinant bound for infinitesimal Markovian divisibility can be strengthened when only the smallest singular value is used. Their appendix improves the original exponent and Section Five leaves the sharp threshold open.",
+      "statement": "For each positive integer $d$, determine exactly which positive real exponents $p$ satisfy\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p$$\nfor **every** infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$.\n\nThe exact-answer assertion in the Lean target is that every positive exponent works in dimension one. For $d\\geq2$, the admissible exponents are exactly\n$$0<p\\leq \\frac{2d}{1+\\sqrt{2}}.$$\nThus the endpoint must work for every such channel, and for each larger exponent there must be a channel of that dimension that violates the bound. The endpoint is the value to establish in the formalization. The source supplies a bound on each side of the optimization.",
+      "title": "Sharp smallest singular value exponent for Markovian divisible quantum channels"
+    },
+    "zh": {
+      "contribution": "本目标准确刻画每个正整数维度中的可取正实指数。一维时所有正实指数均可取。较高维度的端点是维度的两倍除以一与二的平方根之和。命题要求端点对全类信道成立，并要求每个更大的指数都有同维度反例。",
+      "credit": "Matthias C. Caro 与 Benedikt R. Graswald 提出优化问题，给出适用于全类信道的普适指数和秩一阻碍例。量子信道的无穷小可分性概念归功于 Wolf 与 Cirac。全类的精确端点是本站目标的待证断言。",
+      "motivation": "Caro 与 Graswald 询问，仅使用最小奇异值时，可以将无穷小马尔可夫可分性的行列式必要界加强到什么程度。附录提高了原推论的指数，第五节仍留下锐指数问题。",
+      "statement": "对每个正整数 $d$，确定使下式对**每个**无穷小马尔可夫可分的量子信道 $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 成立的全部正实指数 $p$：\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p.$$\n\nLean 目标中的精确答案断言是一维时所有正指数均可取。对于 $d\\geq2$，可取的指数恰为\n$$0<p\\leq \\frac{2d}{1+\\sqrt{2}}.$$\n这要求端点对每个这样的信道都成立，并且每个大于端点的指数都有一个同维度信道违反该界。端点是形式化中待确立的数值。原文给出这一最优化问题的上下界。",
+      "title": "马尔可夫可分量子信道的最小奇异值锐指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080908-C863-SharpSmallestSingularValueExponentForMarkovianDivisibility",
+  "review_scope": {
+    "boundary_cases": "Dimension zero and nonpositive exponents are excluded. In dimension one all generators vanish. Equality is allowed at the sharp endpoint. Singular maps in the closure have zero determinant and zero smallest singular value, and the power of zero is zero for the positive exponent used here.",
+    "correspondence": {
+      "conclusion": "The determinant is nonnegative and bounded above by the smallest singular value to the chosen power on the whole channel class exactly at the exponents specified by the dimension-one and higher-dimensional branches.",
+      "correspondence": "The target uses a signed determinant through its real part, justified by Hermitian preservation. The square root of the infimum of squared output norms on the unit sphere is the source smallest singular value. Entrywise approximation gives the same finite-dimensional closure.",
+      "definitions": "Matrix units identify a complex-linear superoperator with a matrix on ordered pairs. The finite Lindblad sum, its exponential, the closure of finite products and the Hilbert–Schmidt minimum gain encode the class and the statistic in the source.",
+      "hypotheses": "The dimension is a positive natural number, the exponent is a positive real number, and the channel is in the closure of products of Lindblad exponentials. Neither invertibility nor normal dissipators are required.",
+      "reviewer": "site-review-zGfSAJ2mQgcKVT1S4D2bIv7rj2BtfvU5xVJO-gls7r4",
+      "scope": "This is the sharp exponent question for the full superoperator and a single smallest singular value. The candidate sharp endpoint is a proposed answer to that optimization. Multi-factor criteria, sufficient conditions for divisibility and normal-operator subclasses are separate scope.",
+      "source_statement": "The question immediately preceding Example Four dot Twelve asks about optimality of the exponent in Corollary Four dot Nine. Appendix A answers the literal optimality test negatively. The first follow-up paragraph of Section Five explicitly leaves improvement of that same corollary open."
+    },
+    "dependencies": "The source correspondence uses the Lindblad form in Section Two, the scaling remarks and determinant sign criterion in Section Three, and the one-singular-value inequality in Section Four. Only Mathlib is imported in the frozen target. The mean-matrix index theorem supplies no proof obligation here.",
+    "domains": "The domain and codomain are both the complex matrix algebra of the same positive side length. The maps are represented by complex matrices on pairs of matrix-unit indices. The powers have positive real exponents.",
+    "nonvacuity": "The zero generator and identity channel exist at every allowed dimension. Every positive dimension has a matrix-unit vector on the unit sphere. In higher dimensions the source rank-one generator has distinct input and output coordinate positions.",
+    "preparer": "site-publication-df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
+    "reviewer": "site-review-zGfSAJ2mQgcKVT1S4D2bIv7rj2BtfvU5xVJO-gls7r4",
+    "source_sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57",
+    "target_digest": "2b99732e83d5ca6167623ae8a5f85ee50a5f0c57eeff940367d01abb5edc9f93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthias C. Caro",
+      "Benedikt R. Graswald"
+    ],
+    "locator": "Page fourteen, immediately before Example Four dot Twelve, with Corollary Four dot Nine on page thirteen and the first paragraph of follow-up questions in Section Five on page twenty-two",
+    "path": "README.md",
+    "prior_credit": "Caro and Graswald asked for the optimal exponent. Their corollary and appendix prove universal lower bounds on the best exponent, and their rank-one example bounds it from above. The exact endpoint in the Lean target comes from a separate derivation using their example and a bound on the generator quadratic form.",
+    "revision": "df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
+    "sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57"
+  },
+  "source_digest": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57",
+  "sources": {
+    "README.md": {
+      "sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let Coordinate := Fin d × Fin d\n    let LocalMatrix := Matrix (Fin d) (Fin d) ℂ\n    let MapMatrix := Matrix Coordinate Coordinate ℂ\n    let adjoint (A : LocalMatrix) : LocalMatrix := fun i j => star (A j i)\n    let matrixUnit (a : Coordinate) : LocalMatrix :=\n      fun i j => if (i, j) = a then 1 else 0\n    let isGenerator (G : MapMatrix) : Prop :=\n      ∃ (H : LocalMatrix) (n : ℕ) (V : Fin n → LocalMatrix),\n        adjoint H = H ∧\n          ∀ a b : Coordinate,\n            let X := matrixUnit b\n            let dissipator : LocalMatrix :=\n              Finset.univ.sum (fun j : Fin n =>\n                let W := V j\n                let A := adjoint W * W\n                W * X * adjoint W - (1 / 2 : ℂ) • (A * X + X * A))\n            G a b = ((Complex.I • (X * H - H * X) + dissipator) : LocalMatrix) a.1 a.2\n    let exponential (G : MapMatrix) : MapMatrix :=\n      fun a b => tsum (fun k : ℕ => (G ^ k) a b / (Nat.factorial k : ℂ))\n    let divisible (T : MapMatrix) : Prop :=\n      ∀ ε : ℝ, 0 < ε →\n        ∃ generators : List MapMatrix,\n          let product : MapMatrix := (generators.map exponential).prod\n          (∀ G ∈ generators, isGenerator G) ∧\n            ∀ a b : Coordinate, ‖T a b - product a b‖ < ε\n    let squaredNorm (x : Coordinate → ℂ) : ℝ :=\n      Finset.univ.sum (fun a => Complex.normSq (x a))\n    let smallestSingularValue (T : MapMatrix) : ℝ :=\n      Real.sqrt (sInf {q : ℝ | ∃ x : Coordinate → ℂ, squaredNorm x = 1 ∧\n        q = squaredNorm (fun a => Finset.univ.sum (fun b => T a b * x b))})\n    ∀ p : ℝ, 0 < p →\n      ((∀ T : MapMatrix, divisible T →\n          0 ≤ (Matrix.det T).re ∧\n            (Matrix.det T).re ≤ Real.rpow (smallestSingularValue T) p) ↔\n        (d = 1 ∨ p ≤ 2 * (d : ℝ) / (1 + Real.sqrt 2)))\n",
+    "state": "preparing",
+    "target_digest": "2b99732e83d5ca6167623ae8a5f85ee50a5f0c57eeff940367d01abb5edc9f93"
+  },
+  "target_id": "proposition"
+}
