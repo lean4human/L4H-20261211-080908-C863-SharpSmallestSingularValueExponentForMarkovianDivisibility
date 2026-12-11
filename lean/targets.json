@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080908-C863-SharpSmallestSingularValueExponentForMarkovianDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, determine exactly which positive real exponents $p$ satisfy\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p$$\nfor **every** infinitesimally Markovian divisible quantum channel $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$.\n\nThe exact-answer assertion in the Lean target is that every positive exponent works in dimension one. For $d\\geq2$, the admissible exponents are exactly\n$$0<p\\leq \\frac{2d}{1+\\sqrt{2}}.$$\nThus the endpoint must work for every such channel, and for each larger exponent there must be a channel of that dimension that violates the bound. The endpoint is the value to establish in the formalization. The source supplies a bound on each side of the optimization.",
+          "title": "Sharp smallest singular value exponent for Markovian divisible quantum channels",
+          "value": "Identifies the sharp exponent in each dimension for the determinant bound using one smallest singular value."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，确定使下式对**每个**无穷小马尔可夫可分的量子信道 $T:M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 成立的全部正实指数 $p$：\n$$0\\leq \\det T \\leq \\bigl(s_{\\min}(T)\\bigr)^p.$$\n\nLean 目标中的精确答案断言是一维时所有正指数均可取。对于 $d\\geq2$，可取的指数恰为\n$$0<p\\leq \\frac{2d}{1+\\sqrt{2}}.$$\n这要求端点对每个这样的信道都成立，并且每个大于端点的指数都有一个同维度信道违反该界。端点是形式化中待确立的数值。原文给出这一最优化问题的上下界。",
+          "title": "马尔可夫可分量子信道的最小奇异值锐指数",
+          "value": "确定各维度中使用单个最小奇异值的行列式必要界的锐指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias C. Caro",
+          "Benedikt R. Graswald"
+        ],
+        "locator": "Page fourteen, immediately before Example Four dot Twelve, with Corollary Four dot Nine on page thirteen and the first paragraph of follow-up questions in Section Five on page twenty-two",
+        "path": "README.md",
+        "prior_credit": "Caro and Graswald asked for the optimal exponent. Their corollary and appendix prove universal lower bounds on the best exponent, and their rank-one example bounds it from above. The exact endpoint in the Lean target comes from a separate derivation using their example and a bound on the generator quadratic form.",
+        "revision": "df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
+        "sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57"
+      },
+      "state": "preparing",
+      "target_digest": "2b99732e83d5ca6167623ae8a5f85ee50a5f0c57eeff940367d01abb5edc9f93"
+    }
+  }
 }
