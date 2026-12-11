@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero dimension and the zero exponent are outside the statement. Dimension one is retained and has an explicit separate answer.",
+      "clause": "positive-dimensions-and-exponents",
+      "conclusion": "The sharp set of positive exponents for the fixed dimension is characterized by the final equivalence. The determinant and minimum singular value are taken in the fixed dimension.",
+      "definitions": "The pair of finite indices labels the matrix-unit basis of the complex square matrix space. Superoperator matrices act on the resulting complex coordinate vectors.",
+      "dependencies": "The equal input and output dimensions agree with the paper’s Section Two convention and with the channel class in Section Three.",
+      "hypotheses": "The outer condition requires strictly positive dimension. The exponent condition is strictly positive. The channel condition restricts the universal test to divisible maps.",
+      "nonvacuity": "At every positive dimension the identity is among the channels quantified over, and the unit matrix-unit vectors used in the norm definition exist.",
+      "quantifiers": "For each positive natural dimension and each positive real exponent, the left side of the final equivalence ranges over every channel in that fixed dimension and class. The exponent quantifier is at line thirty-five.",
+      "scope_and_credit": "The optimization is the single-smallest-singular-value question of Caro and Graswald. The product bound of Corollary Four dot Sixteen is a distinct follow-up question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero dissipator count gives the pure Hamiltonian case. The zero Hamiltonian with an empty family gives the zero generator.",
+      "clause": "lindblad-generator",
+      "conclusion": "The entries defined on matrix units give exactly the full complex-linear generator in the manuscript. The factor one half and the adjoint order match the Lindblad form.",
+      "definitions": "The adjoint conjugates the transposed entry. The Hamiltonian term is the imaginary unit times input times Hamiltonian minus Hamiltonian times input. The dissipative term applies each matrix and its adjoint with the stated anticommutator correction.",
+      "dependencies": "The generator formula is equation Two dot One in Theorem Two dot Two. Matrix units determine the entire linear map by complex linearity.",
+      "hypotheses": "The Hamiltonian equals its adjoint. Each dissipator is an arbitrary complex square matrix of the same dimension. The finite family may have no members.",
+      "nonvacuity": "The zero generator exists and generates the identity. For dimension at least two the off-diagonal matrix unit in Example Four dot Twelve is among the permitted dissipators.",
+      "quantifiers": "Each generator has a self-adjoint Hamiltonian and a finite family of dissipators. The equality is tested on all input and output matrix-unit indices.",
+      "scope_and_credit": "The definition is the Lindblad form used by Caro and Graswald. Arbitrary dissipators are allowed, so the normal-dissipator special case of Proposition Four dot Thirteen does not set this endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is the identity. The closure retains singular limits, including limits of the invertible exponential products.",
+      "clause": "exponential-and-divisibility-closure",
+      "conclusion": "This approximates the channel by such products. A generator divided by a positive integer is again allowed, so each factor can be written as a power of an exponential arbitrarily close to the identity.",
+      "definitions": "The exponential is the matrix power series with factorial denominators. Divisibility is the entrywise closure of the ordered finite products of these exponentials.",
+      "dependencies": "Definition Three dot Two and Remarks Three dot Three and Three dot Four give the equivalence by scaling. Entrywise distance and any matrix norm give the same closure in finite dimension. The channel property is closed under finite product and limits in this dimension.",
+      "hypotheses": "Every member of each chosen list has to satisfy the full generator predicate. The same tolerance controls every entry. All coordinates are in the fixed dimension.",
+      "nonvacuity": "One can approximate the identity by the empty product at every positive tolerance. Every finite product itself is an allowed limit with zero error.",
+      "quantifiers": "For every positive real tolerance, one finite list of allowed generators supplies a product within tolerance at all pairs of matrix-unit coordinates.",
+      "scope_and_credit": "The channel class is the one in Section Three dot Two of Caro and Graswald. It uses the infinitesimal divisibility notion attributed in the source to Wolf and Cirac.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The defining set is bounded below by zero. If the channel is singular, a normalized kernel vector gives zero as the minimum.",
+      "clause": "full-superoperator-smallest-singular-value",
+      "conclusion": "This is the smallest singular value of the entire channel as a complex-linear map on matrices. Compactness of the unit sphere ensures that the infimum is a minimum.",
+      "definitions": "The square of the Frobenius norm is the sum of complex squared magnitudes in the orthonormal matrix-unit basis. The positive square root of the infimum of the squared output norms is the minimum gain.",
+      "dependencies": "Orthonormality of matrix units identifies the source singular-value norm with the coordinate norm. The source uses the upward-ordered first singular value in Corollary Four dot Nine.",
+      "hypotheses": "The dimension is positive. The coordinate vector is normalized before applying the superoperator. The Frobenius norm is the one induced by the Hilbert–Schmidt inner product.",
+      "nonvacuity": "A vector supported at one matrix-unit position with entry one belongs to the unit sphere in every positive dimension.",
+      "quantifiers": "For each coordinate matrix of a channel, the defining set ranges over all complex vectors of squared norm one in the full matrix-unit coordinate space.",
+      "scope_and_credit": "This is the full map in the Caro and Graswald necessary bound. The qubit characterization quoted after Wolf and Cirac uses a Lorentz normal form block and is a different statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singular channel both quantities at the upper bound are zero because the exponent is positive. The use of the real part preserves the determinant sign.",
+      "clause": "signed-determinant-bound",
+      "conclusion": "The first conjunct requires nonnegative signed determinant. The second bounds that same value above by the positive real power of the least singular value.",
+      "definitions": "The channel preserves the real space of Hermitian matrices. A real basis of that space is also a complex basis after complexification, so the complex determinant is real and equals its real part.",
+      "dependencies": "Proposition Three dot Five establishes the determinant sign. Corollary Four dot Nine uses the same two inequalities with its proved lower choice of exponent.",
+      "hypotheses": "Only the divisibility restriction is imposed on a superoperator in the inequality. Being a channel follows from closure of the class of completely positive trace-preserving maps.",
+      "nonvacuity": "The identity has determinant and least singular value both one and makes both conjuncts well-defined and true.",
+      "quantifiers": "For each allowed positive real exponent, the two inequalities are asserted for every divisible superoperator of the fixed positive dimension.",
+      "scope_and_credit": "The determinant-sign observation is credited in the paper to Wolf and Cirac. Caro and Graswald give the upper determinant inequality as a necessary condition for the divisible class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction at the end of the target imposes no upper cap on the exponent in dimension one. There is no dimension-zero case.",
+      "clause": "dimension-one",
+      "conclusion": "All positive powers work in this dimension because the determinant and the unique singular value are both one.",
+      "definitions": "One-dimensional matrices are complex scalars. The commutator and each Lindblad dissipator vanish, so the only channel in the closure is the identity.",
+      "dependencies": "The dimension-one simplification follows from the stated generator formula and the definition by closure. It does not need a separate literature theorem.",
+      "hypotheses": "This branch assumes dimension one and uses the same positive exponent hypothesis as the higher-dimensional branch.",
+      "nonvacuity": "This branch contains the actual identity channel, so its universal bound is not a statement over an empty family.",
+      "quantifiers": "For dimension one and each positive real exponent, the right side of the equivalence holds and hence the universal channel test is required.",
+      "scope_and_credit": "The dimension-one simplification completes the all-positive-dimensions optimization in the manuscript. The paper’s rank-one obstruction instead uses two distinct coordinate positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint is included. Larger exponents are strictly larger. The distinct-coordinate rank-one generator is available starting in dimension two.",
+      "clause": "sharp-endpoint-and-larger-exponents",
+      "conclusion": "The equivalence assigns both the admissible and inadmissible directions. Outside the interval falsifying the universal predicate gives a witness, and the known nonnegativity of the determinant forces the upper inequality to fail.",
+      "definitions": "The endpoint is twice the dimension divided by one plus the square root of two. The universal test uses the signed determinant and the smallest singular value on the full superoperator.",
+      "dependencies": "Corollary Four dot Nine and Appendix A give nonsharp universal exponents. Example Four dot Twelve gives the generator-level threshold and a channel obstruction. The exact full-class endpoint is the proof obligation registered here.",
+      "hypotheses": "This is the positive-real-exponent branch in higher dimension. The counterexample required above the endpoint must still be divisible, with the same domain and codomain as channels in the universal assertion.",
+      "nonvacuity": "The identity satisfies the bound but cannot certify sharpness. Example Four dot Twelve supplies an allowed nontrivial generator with the relevant spectral obstruction.",
+      "quantifiers": "In each fixed dimension of at least two, every positive exponent up to the endpoint must work universally and for each larger exponent there must be a violating channel in that dimension.",
+      "scope_and_credit": "Section Five explicitly seeks improvement of Corollary Four dot Nine. Caro and Graswald are credited for the question and partial bounds. Their paper does not prove the proposed universal endpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a9bb217cd8296128f9aebb980fd872e40479924132c7f1fc0c5b34e8d4d62bb",
+  "repository": "lean4human/L4H-20261211-080908-C863-SharpSmallestSingularValueExponentForMarkovianDivisibility",
+  "reviewer_operation": "site-review-zGfSAJ2mQgcKVT1S4D2bIv7rj2BtfvU5xVJO-gls7r4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement answers the sharp-exponent optimization prompted before Example Four dot Twelve and expressly left open for Corollary Four dot Nine in Section Five. Appendix A settles the literal question whether the original exponent is already optimal, but leaves the exact full-class endpoint unsettled in the source revision. The clauses cover the positive dimension and exponent, the matrix-space Lindblad family, exponential product closure and its singular limits, the full Hilbert–Schmidt smallest singular value, the determinant sign and its upper bound, the unrestricted dimension-one case, and both directions of the higher-dimensional classification. The selected endpoint is identified as a candidate in the manuscript. Example Four dot Twelve supplies spectral and obstruction evidence and does not supply the missing universal endpoint. The optimization over the number of singular-value factors, the search for a channel outside the divisible class violating that different bound, and the mean-matrix index conjecture have independent source coordinates and distinct proof obligations.",
+  "source_digest": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57",
+  "target_id": "proposition"
+}

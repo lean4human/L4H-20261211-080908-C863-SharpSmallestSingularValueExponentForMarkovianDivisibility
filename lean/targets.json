@@ -24,6 +24,30 @@
           "value": "确定各维度中使用单个最小奇异值的行列式必要界的锐指数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero and nonpositive exponents are excluded. In dimension one all generators vanish. Equality is allowed at the sharp endpoint. Singular maps in the closure have zero determinant and zero smallest singular value, and the power of zero is zero for the positive exponent used here.",
+        "correspondence": {
+          "conclusion": "The determinant is nonnegative and bounded above by the smallest singular value to the chosen power on the whole channel class exactly at the exponents specified by the dimension-one and higher-dimensional branches.",
+          "correspondence": "The target uses a signed determinant through its real part, justified by Hermitian preservation. The square root of the infimum of squared output norms on the unit sphere is the source smallest singular value. Entrywise approximation gives the same finite-dimensional closure.",
+          "definitions": "Matrix units identify a complex-linear superoperator with a matrix on ordered pairs. The finite Lindblad sum, its exponential, the closure of finite products and the Hilbert–Schmidt minimum gain encode the class and the statistic in the source.",
+          "hypotheses": "The dimension is a positive natural number, the exponent is a positive real number, and the channel is in the closure of products of Lindblad exponentials. Neither invertibility nor normal dissipators are required.",
+          "reviewer": "site-review-zGfSAJ2mQgcKVT1S4D2bIv7rj2BtfvU5xVJO-gls7r4",
+          "scope": "This is the sharp exponent question for the full superoperator and a single smallest singular value. The candidate sharp endpoint is a proposed answer to that optimization. Multi-factor criteria, sufficient conditions for divisibility and normal-operator subclasses are separate scope.",
+          "source_statement": "The question immediately preceding Example Four dot Twelve asks about optimality of the exponent in Corollary Four dot Nine. Appendix A answers the literal optimality test negatively. The first follow-up paragraph of Section Five explicitly leaves improvement of that same corollary open."
+        },
+        "dependencies": "The source correspondence uses the Lindblad form in Section Two, the scaling remarks and determinant sign criterion in Section Three, and the one-singular-value inequality in Section Four. Only Mathlib is imported in the frozen target. The mean-matrix index theorem supplies no proof obligation here.",
+        "domains": "The domain and codomain are both the complex matrix algebra of the same positive side length. The maps are represented by complex matrices on pairs of matrix-unit indices. The powers have positive real exponents.",
+        "evidence": {
+          "audit_sha256": "7393fc65dce0ce5a3bff30e783ec2d2a6e7c0036ee9d2952f2512be005913302",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a9bb217cd8296128f9aebb980fd872e40479924132c7f1fc0c5b34e8d4d62bb"
+        },
+        "nonvacuity": "The zero generator and identity channel exist at every allowed dimension. Every positive dimension has a matrix-unit vector on the unit sphere. In higher dimensions the source rank-one generator has distinct input and output coordinate positions.",
+        "preparer": "site-publication-df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
+        "reviewer": "site-review-zGfSAJ2mQgcKVT1S4D2bIv7rj2BtfvU5xVJO-gls7r4",
+        "source_sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57",
+        "target_digest": "2b99732e83d5ca6167623ae8a5f85ee50a5f0c57eeff940367d01abb5edc9f93"
+      },
       "source": {
         "authors": [
           "Matthias C. Caro",
@@ -35,7 +59,7 @@
         "revision": "df67e866f1e261dfa17547d6ad85fa29ad1ba93e",
         "sha256": "1f1bb02ceeb3a6f8f0effda1ec4ef3f9918e479bc80f3f4b10cfa7c16c57bd57"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b99732e83d5ca6167623ae8a5f85ee50a5f0c57eeff940367d01abb5edc9f93"
     }
   }
